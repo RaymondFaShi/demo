@@ -21,12 +21,10 @@ interface ResponseInterface {
     /**
      * 失败
      * @param ResultInterface $result 业务数据
-     * @param int|string $code 系统码
      * @param array $appendData 追加数据
      */
     public function error(
         ?ResultInterface $result = null,
-        ?string $code = null,
         ?array $appendData = null,
     ): MessageResponseInterface;
 
