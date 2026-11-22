@@ -1,6 +1,6 @@
 <?php
 declare( strict_types = 1 );
-namespace App\Response\Contracts;
+namespace App\Response\Interfaces;
 
 use Psr\Http\Message\ResponseInterface as MessageResponseInterface;
 

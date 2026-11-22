@@ -8,6 +8,6 @@ use Hyperf\Di\Annotation\Inject;
 
 class Index {
     public function Index() {
-        devLog( SystemCode::SUCCESS->getMessage() );
+        devLog( Test::SUCCESS->getMessage() );
     }
 }
