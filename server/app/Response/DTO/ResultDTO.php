@@ -15,6 +15,5 @@ final readonly class ResultDTO {
         public string $status = '',
         public string $message = '',
         public array $data = [],
-        public array $appendData = [],
     ) {}
 }

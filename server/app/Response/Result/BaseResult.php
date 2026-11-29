@@ -78,26 +78,24 @@ abstract class BaseResult implements ResultInterface {
         return $this;
     }
 
-    /**
-     * 成功
-     */
-    #[Override] public function ok(): ResultDTO {
-        // status
-        $status = $this->status !== ''? $this->status: '00000';
+    // /**
+    //  * 成功
+    //  */
+    // #[Override] public function ok(): ResultDTO {
+    //     // status
+    //     $status = $this->status !== ''? $this->status: '00000';
 
-        // message 
+    //     // message 
         
 
-    }
+    // }
 
-    /**
-     * 失败
-     */
-    #[Override] public function fail(): ResultDTO {
-        // status
-        $result[ 'status' ] = $this->status !== ''? $this->status: '00001';
+    // /**
+    //  * 失败
+    //  */
+    // #[Override] public function fail(): ResultDTO {
+    //     // status
+    //     $result[ 'status' ] = $this->status !== ''? $this->status: '00001';
 
-        // 返回
-        return $this;
-    }
+    // }
 }

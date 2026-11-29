@@ -1,0 +1,38 @@
+<?php
+declare( strict_types = 1 );
+namespace App\Response\Constants;
+
+use App\Response\Interfaces\ConstantInterface;
+use App\Response\Trait\ConstantTrait;
+use Override;
+
+enum SystemConstant: string implements ConstantInterface {
+    /** success */
+    case SUCCESS = 'success';
+
+    /** ducoment not found */
+    case DOCUMENT_NOT_FOUND = 'ducoment not found';
+
+    /** 500 error */
+    case INTERNAL_SERVER_ERROR = 'internal server error';
+
+    /** 错误的数据 */
+    case INVALID_DATA = 'invalid data';
+
+    /** 没有登录 */
+    case NO_LOGIN = 'no login';
+
+    /** 权限不足 */
+    case PERMISSION_DENIED = 'permission denied';
+
+    #[Override]
+    public function getCode(): string {
+        return $this->name;
+    }
+
+    #[Override]
+    public function getMessage(): string {
+        devLog( $this->value );
+        return $this->value;
+    }
+}

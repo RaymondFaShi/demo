@@ -1,0 +1,23 @@
+{
+    "data": {
+        "product": {
+            "id": 1
+        },
+        "member": {
+            "code": "MEMBER_LOGIN_SUCCESS",
+            "message": "ok",
+            "details": []
+        }
+    },
+    "errors": [
+        {
+            "domain": "payment",
+            "reason": "ORDER_NOT_FOUND",
+            "metadata": {}
+        }
+    ],
+    "extensions": {
+        "version": "1.0",
+        "application": "storefront.demo.com"
+    }
+}

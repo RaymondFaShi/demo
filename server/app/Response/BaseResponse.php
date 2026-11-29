@@ -11,7 +11,7 @@ abstract class BaseResponse implements ResponseInterface {
     
 
     #[Override]
-    public function success( ?ResultInterface $result = null, ?array $appendData = null ): MessageResponseInterface {
+    public function success( ?ResultInterface $result = null ): MessageResponseInterface {
         
     }
 }

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c26ff8b0d3b4faf754c8a580bf97006a",
+    "content-hash": "bbc0b6820454fe67c38b2c8db71688d6",
     "packages": [
         {
             "name": "brick/math",
@@ -1207,74 +1207,6 @@
                 "hyperf",
                 "php",
                 "swoole"
-            ],
-            "support": {
-                "docs": "https://hyperf.wiki",
-                "issues": "https://github.com/hyperf/hyperf/issues",
-                "pull-request": "https://github.com/hyperf/hyperf/pulls",
-                "source": "https://github.com/hyperf/hyperf"
-            },
-            "funding": [
-                {
-                    "url": "https://hyperf.wiki/#/zh-cn/donate",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://opencollective.com/hyperf",
-                    "type": "open_collective"
-                }
-            ],
-            "time": "2026-06-07T09:04:32+00:00"
-        },
-        {
-            "name": "hyperf/constants",
-            "version": "v3.2.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/hyperf/constants.git",
-                "reference": "3c46075f744f7c8440bcbf3800c734ee6924b667"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/hyperf/constants/zipball/3c46075f744f7c8440bcbf3800c734ee6924b667",
-                "reference": "3c46075f744f7c8440bcbf3800c734ee6924b667",
-                "shasum": ""
-            },
-            "require": {
-                "hyperf/context": "~3.2.0",
-                "hyperf/contract": "~3.2.0",
-                "hyperf/di": "~3.2.0",
-                "hyperf/stringable": "~3.2.0",
-                "hyperf/support": "~3.2.0",
-                "php": ">=8.2"
-            },
-            "suggest": {
-                "hyperf/translation": "Required to use translation."
-            },
-            "type": "library",
-            "extra": {
-                "hyperf": {
-                    "config": "Hyperf\\Constants\\ConfigProvider"
-                },
-                "branch-alias": {
-                    "dev-master": "3.2-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Hyperf\\Constants\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "A constants component for hyperf.",
-            "homepage": "https://hyperf.io",
-            "keywords": [
-                "constants",
-                "hyperf",
-                "php"
             ],
             "support": {
                 "docs": "https://hyperf.wiki",
