@@ -1,11 +1,14 @@
 <?php
 declare( strict_types = 1 );
-namespace App\DTO;
+namespace App\Response\DTO;
+
+use App\Response\Interfaces\ResultDTOInterface;
+use Override;
 
 /**
  * result dto
  */
-final readonly class FailResultDTO {
+final readonly class FailResultDTO implements ResultDTOInterface {
     
     /**
      * construct
@@ -18,4 +21,18 @@ final readonly class FailResultDTO {
         public string $description = '',
         public array $metadata = [],
     ) {}
+
+    /**
+     * 是否成功
+     */
+    #[Override] public function isOk(): bool {
+        return false;
+    }
+
+    /**
+     * 是否成功
+     */
+    #[Override] public function isFail(): bool {
+        return true;
+    }
 }

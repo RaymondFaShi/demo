@@ -2,8 +2,10 @@
 declare( strict_types = 1 );
 namespace App\Response\Result;
 
-use App\DTO\FailResultDTO;
-use App\DTO\OkResultDTO;
+use App\Response\DTO\DataOkResultDTO;
+use App\Response\DTO\FailResultDTO;
+use App\Response\DTO\MessageOkResultDTO;
+use App\Response\Interfaces\ResultDTOInterface;
 use App\Response\Interfaces\ResultInterface;
 use Override;
 
@@ -96,10 +98,10 @@ abstract class BaseResult implements ResultInterface {
     /**
      * 成功
      */
-    #[Override] public function ok(): OkResultDTO {
+    #[Override] public function ok(): ResultDTOInterface {
         // 消息格式
         if( !empty( $this->code ) ) {
-            return new OkResultDTO(
+            return new MessageOkResultDTO(
                 code: $this->code,
                 message: $this->message,
                 details: $this->details
@@ -108,14 +110,14 @@ abstract class BaseResult implements ResultInterface {
 
         // 自定义格式
         else {
-            return new OkResultDTO( data: $this->data );
+            return new DataOkResultDTO( data: $this->data );
         }
     }
 
     /**
      * 失败
      */
-    #[Override] public function fail(): FailResultDTO {
+    #[Override] public function fail(): ResultDTOInterface {
         return new FailResultDTO(
             reason: $this->reason,
             description: $this->description,

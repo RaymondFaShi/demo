@@ -2,19 +2,14 @@
 declare( strict_types = 1 );
 namespace App\Controller\Test;
 
+use App\Response\Result\ServiceResult;
+
 class Index {
     public function Index() {
-        $a = [
-            'errors' => [
-                'a' => 1
-            ]
-        ];
-        $b = [
-            'errors' => [
-                'b' => 1
-            ]
-        ];
+        // $result = new ServiceResult;
 
-        devLog( array_merge( $a, $b ) );
+        // devLog( $result->ok() );
+
+        return 123;
     }
 }

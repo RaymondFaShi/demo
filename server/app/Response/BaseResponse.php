@@ -23,21 +23,36 @@ abstract class BaseResponse implements ResponseInterface {
      */
     public array $headers = [];
 
-    #[Override]
-    public function success( ?array $results = null ): MessageResponseInterface {
+    #[Override] public function success( ?array $results = null ): MessageResponseInterface {
         // 初始化返回数据
+        $responseData = [];
+
+        // 构建返回数据
+        
+        // 响应
+        return $this->json( $responseData );
     }
 
-    #[Override]
-    public function error( ?array $results = null ): MessageResponseInterface {
+    #[Override] public function error( ?array $results = null ): MessageResponseInterface {
+        // 初始化返回数据
+        $responseData = [];
+
+        // 构建返回数据
+        foreach ( $results as $moduleName => $result ) {
+            $responseData = $this->buildResponseData( $result );
+        }
+
+        devLog( $responseData );
         
+        // 响应
+        return $this->json( $responseData );
     }
 
     /**
      * json响应
      * @param array $data 数据
      */
-    final private function json( ?array $data = [] ) {
+    private function json( ?array $data = [] ) {
         // 创建响应
         $response = $this->response();
 
@@ -48,9 +63,19 @@ abstract class BaseResponse implements ResponseInterface {
         // body
         $bodyStream = new SwooleStream( json_encode( $data, JSON_UNESCAPED_UNICODE ) );
         $response = $response->withBody( $bodyStream );
-        
+
         // 返回响应
         return $response;
+    }
+
+    /**
+     * 构建返回数据
+     */
+    private function buildResponseData( ResultInterface $result ): array {
+        // 初始化返回数据
+        $result = [];
+
+        return $result;
     }
 
     /**

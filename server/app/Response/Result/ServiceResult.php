@@ -29,6 +29,4 @@ class ServiceResult extends BaseResult {
             parent::setCode( $code );
         }
     }
-
-    
 }

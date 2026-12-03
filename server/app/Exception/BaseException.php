@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Exceptions;
+namespace App\Exception;
 
-use Exception;
+use Hyperf\Server\Exception\ServerException;
 use Throwable;
 
 /**
  * 基础异常处理类
  */
-abstract class BaseException extends Exception {
+abstract class BaseException extends ServerException {
     /**
      * 用户错误码
      */
