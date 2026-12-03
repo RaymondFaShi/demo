@@ -2,12 +2,19 @@
 declare( strict_types = 1 );
 namespace App\Controller\Test;
 
-use App\Response\Constants\SystemConstant;
-
 class Index {
     public function Index() {
-        $code = SystemConstant::SUCCESS->getMessage();
+        $a = [
+            'errors' => [
+                'a' => 1
+            ]
+        ];
+        $b = [
+            'errors' => [
+                'b' => 1
+            ]
+        ];
 
-        devLog( $code );
+        devLog( array_merge( $a, $b ) );
     }
 }

@@ -10,18 +10,17 @@ use Psr\Http\Message\ResponseInterface as MessageResponseInterface;
 interface ResponseInterface {
     /**
      * 成功
-     * @param ResultInterface $result 业务数据
+     * @param list<ResultInterface> $results 业务数据集合
      */
     public function success(
-        ?ResultInterface $result = null,
+        ?array $results = null,
     ): MessageResponseInterface;
 
     /**
      * 失败
-     * @param ResultInterface $result 业务数据
+     * @param list<ResultInterface> $result 业务数据集合
      */
     public function error(
-        ?ResultInterface $result = null,
+        ?array $result = null,
     ): MessageResponseInterface;
-
 }

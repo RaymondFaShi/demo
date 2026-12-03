@@ -15,6 +15,7 @@ interface ConstantInterface {
 
     /**
      * 获取消息
+     * @param array $replace 替换数据
      */
-    public function getMessage(): string;
+    public function getMessage( array $replace = [] ): string;
 }

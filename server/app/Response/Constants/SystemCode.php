@@ -6,7 +6,7 @@ use App\Response\Interfaces\ConstantInterface;
 use App\Response\Trait\ConstantTrait;
 use Override;
 
-enum SystemConstant: string implements ConstantInterface {
+enum SystemCode: string implements ConstantInterface {
     /** success */
     case SUCCESS = 'success';
 
@@ -31,8 +31,7 @@ enum SystemConstant: string implements ConstantInterface {
     }
 
     #[Override]
-    public function getMessage(): string {
-        devLog( $this->value );
+    public function getMessage( array $replace = [] ): string {
         return $this->value;
     }
 }

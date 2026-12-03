@@ -2,100 +2,124 @@
 declare( strict_types = 1 );
 namespace App\Response\Result;
 
-use App\DTO\ResultDTO;
+use App\DTO\FailResultDTO;
+use App\DTO\OkResultDTO;
 use App\Response\Interfaces\ResultInterface;
-use BackedEnum;
+use Override;
 
 abstract class BaseResult implements ResultInterface {
-    
-    /**
-     * status 状态
-     */
-    protected string $status = '';
 
     /**
-     * message 消息
+     * 业务代码
+     */
+    protected string $code = '';
+
+    /**
+     * 业务消息
      */
     protected string $message = '';
-    
+
     /**
-     * data 数据
+     * 业务详情
+     */
+    protected array $details = [];
+
+    /**
+     * 业务数据
      */
     protected array $data = [];
 
     /**
-     * appendData 追加数据
+     * 错误原因
      */
-    protected array $appendData = [];
+    protected string $reason = '';
+
+    /**
+     * 错误简短描述
+     */
+    protected string $description = '';
+
+    /**
+     * 错误元数据
+     */
+    protected array $metadata = [];
     
     /**
-     * 设置状态
-     * @param string $code 状态码
-     * @param array $replace 语言替换
+     * 设置code
      */
-    public function setStatus( BackedEnum| string $code, array $replace = [] ): static {
-        // 设置状态码
-        $this->status = $code;
+    protected function setCode( string $code ): void {
+        $this->code = $code;
+    }
 
-        // 如果是enum
-        if( $code instanceof BackedEnum ) {
-            $this->message = $code->getMessage( $replace );
+    /**
+     * 设置message
+     */
+    public function setMessage( string $message ): void {
+        $this->message = $message;
+    }
+
+    /**
+     * 设置details
+     */
+    public function setDetails( array $details ): void {
+        $this->details = $details;
+    }
+
+    /**
+     * 设置data
+     */
+    public function setData( array $data ): void {
+        $this->data = $data;
+    }
+
+    /**
+     * 设置reason
+     */
+    public function setReason( string $reason ): void {
+        $this->reason = $reason;
+    }
+
+    /**
+     * 设置description
+     */
+    public function setDescription( string $description ): void {
+        $this->description = $description;
+    }
+    
+    /**
+     * 设置metadata
+     */
+    public function setMetadata( array $metadata ): void {
+        $this->metadata = $metadata;
+    }
+
+    /**
+     * 成功
+     */
+    #[Override] public function ok(): OkResultDTO {
+        // 消息格式
+        if( !empty( $this->code ) ) {
+            return new OkResultDTO(
+                code: $this->code,
+                message: $this->message,
+                details: $this->details
+            );
         }
 
-        return $this;
+        // 自定义格式
+        else {
+            return new OkResultDTO( data: $this->data );
+        }
     }
 
     /**
-     * 设置消息
-     * @param string $message 消息内容
+     * 失败
      */
-    public function setMessage( string $message ): static {
-        // 设置消息
-        $this->message = $message;
-
-        return $this;
+    #[Override] public function fail(): FailResultDTO {
+        return new FailResultDTO(
+            reason: $this->reason,
+            description: $this->description,
+            metadata: $this->metadata
+        );
     }
-
-    /**
-     * 设置数据
-     * @param array $data 数据
-     */
-    public function setData( array $data ): static {
-        // 设置数据
-        $this->data = $data;
-
-        return $this;
-    }
-
-    /**
-     * 设置追加数据
-     * @param array $appendData 追加数据
-     */
-    public function setAppendData( array $appendData ): static {
-        // 设置追加数据
-        $this->appendData = $appendData;
-
-        return $this;
-    }
-
-    // /**
-    //  * 成功
-    //  */
-    // #[Override] public function ok(): ResultDTO {
-    //     // status
-    //     $status = $this->status !== ''? $this->status: '00000';
-
-    //     // message 
-        
-
-    // }
-
-    // /**
-    //  * 失败
-    //  */
-    // #[Override] public function fail(): ResultDTO {
-    //     // status
-    //     $result[ 'status' ] = $this->status !== ''? $this->status: '00001';
-
-    // }
 }

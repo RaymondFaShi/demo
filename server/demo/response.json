@@ -13,6 +13,7 @@
         {
             "domain": "payment",
             "reason": "ORDER_NOT_FOUND",
+            "description": "",
             "metadata": {}
         }
     ],
