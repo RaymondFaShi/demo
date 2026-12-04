@@ -38,8 +38,10 @@ abstract class BaseResponse implements ResponseInterface {
         $responseData = [];
 
         // 构建返回数据
-        foreach ( $results as $moduleName => $result ) {
-            $responseData = $this->buildResponseData( $result );
+        if( $results ) {
+            foreach ( $results as $moduleName => $result ) {
+                $responseData = $this->buildResponseData( $result );
+            }
         }
 
         devLog( $responseData );
@@ -52,7 +54,7 @@ abstract class BaseResponse implements ResponseInterface {
      * json响应
      * @param array $data 数据
      */
-    private function json( ?array $data = [] ) {
+    private function json( array $data ) {
         // 创建响应
         $response = $this->response();
 

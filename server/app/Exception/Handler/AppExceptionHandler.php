@@ -12,27 +12,61 @@ declare(strict_types=1);
 
 namespace App\Exception\Handler;
 
+use App\Response\AppResponse;
 use Hyperf\Contract\StdoutLoggerInterface;
 use Hyperf\ExceptionHandler\ExceptionHandler;
-use Hyperf\HttpMessage\Stream\SwooleStream;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Log\LoggerInterface;
 use Throwable;
+
+use function Hyperf\Support\env;
 
 class AppExceptionHandler extends ExceptionHandler
 {
-    public function __construct(protected StdoutLoggerInterface $logger)
-    {
+    // public function __construct(protected StdoutLoggerInterface $logger) {}
+
+    /**
+     * construct
+     */
+    public function __construct( 
+        protected StdoutLoggerInterface $console,
+        protected LoggerInterface $logger,
+        protected AppResponse $response 
+    ) {}
+
+    /**
+     * app ex
+     */
+    public function handle( Throwable $throwable, ResponseInterface $response ) {
+        devLog( 456 );
+        // 阻止冒泡
+        $this->stopPropagation();
+
+        // 控制台信息
+        $this->console->error( sprintf( '[ Code:%s ] [ Message:%s ] [ File:%s ] [ Line:%s ] [ Ex:%s ]', $throwable->getCode(), $throwable->getMessage(), $throwable->getLine(), $throwable->getFile(), $throwable::class ) );
+
+        // dev追加trace
+        if( env( 'APP_ENV', 'dev' ) ) {
+            $this->console->error( $throwable->getTraceAsString() );
+        }
+
+        // 记录日志
+        $this->logger->error( sprintf( 
+            '[%s] %s[%s, %s]',
+            $throwable->getMessage(),
+            $throwable->getFile(),
+            $throwable->getCode(),
+            $throwable->getLine(), 
+        ) );
+
+        // 响应
+        $this->response->error();
     }
 
-    public function handle(Throwable $throwable, ResponseInterface $response)
-    {
-        $this->logger->error(sprintf('%s[%s] in %s', $throwable->getMessage(), $throwable->getLine(), $throwable->getFile()));
-        $this->logger->error($throwable->getTraceAsString());
-        return $response->withHeader('Server', 'Hyperf')->withStatus(500)->withBody(new SwooleStream('Internal Server Error.'));
-    }
-
-    public function isValid(Throwable $throwable): bool
-    {
+    /**
+     * 兜底
+     */
+    public function isValid( Throwable $throwable ): bool {
         return true;
     }
 }

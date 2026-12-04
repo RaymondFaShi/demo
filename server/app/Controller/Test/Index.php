@@ -6,10 +6,9 @@ use App\Response\Result\ServiceResult;
 
 class Index {
     public function Index() {
-        // $result = new ServiceResult;
+        $result = new ServiceResult;
 
-        // devLog( $result->ok() );
+        devLog( $result->ok() );
 
-        return 123;
     }
 }

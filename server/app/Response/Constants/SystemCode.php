@@ -3,7 +3,6 @@ declare( strict_types = 1 );
 namespace App\Response\Constants;
 
 use App\Response\Interfaces\ConstantInterface;
-use App\Response\Trait\ConstantTrait;
 use Override;
 
 enum SystemCode: string implements ConstantInterface {

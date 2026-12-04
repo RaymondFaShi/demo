@@ -20,7 +20,7 @@ return [
             'handler' => [
                 'class' => StreamHandler::class,
                 'constructor' => [
-                    'stream' => BASE_PATH . '/runtime/logs/hyperf.log',
+                    'stream' => BASE_PATH . '/runtime/logs/app.log',
                     'level' => Level::Debug,
                 ],
             ],
