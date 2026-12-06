@@ -6,33 +6,26 @@ use App\Response\Interfaces\ResultDTOInterface;
 use Override;
 
 /**
- * result dto
+ * 失败result dto
  */
 final readonly class FailResultDTO implements ResultDTOInterface {
     
     /**
      * construct
-     * @param string $reason 原因代码
-     * @param string $description 简单描述
-     * @param array $metadata 元数据
+     * @param string $code 代码
+     * @param string $message 消息
+     * @param array $details 详情集合
      */
     public function __construct(
-        public string $reason = '',
-        public string $description = '',
-        public array $metadata = [],
+        public string $code = '',
+        public string $message = '',
+        public array $details = [],
     ) {}
 
     /**
      * 是否成功
      */
-    #[Override] public function isOk(): bool {
+    #[Override] public function isSuccess(): bool {
         return false;
-    }
-
-    /**
-     * 是否成功
-     */
-    #[Override] public function isFail(): bool {
-        return true;
     }
 }

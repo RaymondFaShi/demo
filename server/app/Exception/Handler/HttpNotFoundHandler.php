@@ -25,8 +25,6 @@ class HttpNotFoundHandler extends ExceptionHandler {
      * http路由找不到
      */
     public function handle( Throwable $throwable, ResponseInterface $response ) {
-        devLog( $this->request->getUri() );
-
         // 阻止冒泡
         $this->stopPropagation();
 

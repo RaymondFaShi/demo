@@ -8,11 +8,6 @@ use Override;
 class AppResult extends BaseResult {
 
     /**
-     * 成功状态
-     */
-    protected bool $success = false;
-
-    /**
      * 设置code
      */
     #[Override] public function setCode( string|ConstantInterface $code ): void {

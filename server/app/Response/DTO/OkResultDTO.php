@@ -6,9 +6,9 @@ use App\Response\Interfaces\ResultDTOInterface;
 use Override;
 
 /**
- * result dto
+ * 成功result data
  */
-final readonly class DataOkResultDTO implements ResultDTOInterface {
+final readonly class OkResultDTO implements ResultDTOInterface {
     
     /**
      * construct
@@ -21,14 +21,7 @@ final readonly class DataOkResultDTO implements ResultDTOInterface {
     /**
      * 是否成功
      */
-    #[Override] public function isOk(): bool {
+    #[Override] public function isSuccess(): bool {
         return true;
-    }
-
-    /**
-     * 是否成功
-     */
-    #[Override] public function isFail(): bool {
-        return false;
     }
 }

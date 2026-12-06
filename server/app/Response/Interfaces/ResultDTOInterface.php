@@ -10,10 +10,5 @@ interface ResultDTOInterface {
     /**
      * 是否成功
      */
-    public function isOk(): bool;
-
-    /**
-     * 是否失败
-     */
-    public function isFail(): bool;
+    public function isSuccess(): bool;
 }

@@ -18,4 +18,9 @@ interface ResultInterface {
      * 失败
      */
     public function fail(): ResultDTOInterface;
+
+    /**
+     * 错误
+     */
+    public function error(): ResultDTOInterface;
 }

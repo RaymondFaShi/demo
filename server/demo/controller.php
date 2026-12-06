@@ -1,8 +1,10 @@
 <?php
 declare( strict_types = 1 );
-namespace App\Controller\Test;
+namespace App\Controller;
 
-class Index {
+use App\Controller\BaseController;
+
+class Index extends BaseController {
 
     public function __construct() {}
 
