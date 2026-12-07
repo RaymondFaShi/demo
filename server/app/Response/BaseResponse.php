@@ -2,81 +2,121 @@
 declare( strict_types = 1 );
 namespace App\Response;
 
+use App\Response\DTO\ErrorResultDTO;
+use App\Response\DTO\OkResultDTO;
+use App\Response\DTO\FailResultDTO;
 use App\Response\Interfaces\ResponseInterface;
-use App\Response\Interfaces\ResultInterface;
-use Hyperf\Context\Context;
-use Hyperf\HttpMessage\Stream\SwooleStream;
-use Psr\Http\Message\ResponseInterface as MessageResponseInterface;
 use Override;
 
+use function Hyperf\Support\env;
+
 abstract class BaseResponse implements ResponseInterface {
-
-    /**
-     * 强制报头
-     */
-    private array $forceHeaders = [
-        'Content-Type' => 'application/json',   // 返回json格式
-    ];
     
     /**
-     * 自定义报头
+     * data
      */
-    public array $headers = [];
-
-    #[Override] public function success( ?array $results = null ): MessageResponseInterface {
-        // 初始化返回数据
-        $responseData = [];
-
-        // 构建返回数据
-        
-        // 响应
-        return $this->json( $responseData );
-    }
-
-    #[Override] public function error( ?array $results = null ): MessageResponseInterface {
-        // 初始化返回数据
-        $responseData = [];
-
-        // 
-        
-        // 响应
-        return $this->json( $responseData );
-    }
-
+    private array $data = [];
     
-
     /**
-     * json响应
-     * @param array $data 数据
+     * errors
+     * @var array<ErrorResultDTO>
      */
-    private function json( array $data ) {
-        // 创建响应
-        $response = $this->response();
+    private array $errors = [];
 
-        // header
-        $headers = array_merge( $this->headers, $this->forceHeaders );
-        foreach( $headers as $headerName => $headerValue ) $response = $response->withHeader( $headerName, $headerValue );
+    #[Override] public function setData( string $name, OkResultDTO|FailResultDTO $resultDto ): static {
+        $this->data[ $name ] = $resultDto;
+        return $this;
+    }
 
-        // body
-        $bodyStream = new SwooleStream( json_encode( $data, JSON_UNESCAPED_UNICODE ) );
-        $response = $response->withBody( $bodyStream );
+    #[Override] public function addError( ErrorResultDTO $resultDto ): static {
+        $this->errors[] = $resultDto;
+        return $this;
+    }
 
-        // 返回响应
-        return $response;
+    #[Override] public function buildExtensions(): array {
+        return [];
+    }
+
+    #[Override] public function build() {
+        // 获取响应数据
+        $responseData = $this->generateResponseData();
+        return $responseData;
     }
 
     /**
-     * 获取当前请求 Response
+     * 生成响应数据
      */
-    final protected function response(): MessageResponseInterface {
-        // 从上下文获取响应
-        $response = Context::get( MessageResponseInterface::class );
+    private function generateResponseData(): array {
+        // 初始化响应数据
+        $responseData = [];
 
-        // 修改server报头
-        $response = $response->withoutHeader( 'Server' );
-        $response = $response->withHeader( 'Server', 'alpha' );
+        // 构建data
+        if( !empty( $this->data ) ) {
+            foreach ( $this->data as $name => $resultDto ) {
+                // data数据
+                $data = [];
 
-        // 返回响应
-        return $response;
+                // ok
+                if( $resultDto instanceof OkResultDTO ) {
+                    if( !empty( $resultDto->data ) ) $data = $resultDto->data;
+                }
+
+                // fail
+                if( $resultDto instanceof FailResultDTO ) {
+                    // code
+                    if( !empty( $resultDto->code ) ) $data[ 'code' ] = $resultDto->code;
+
+                    // message
+                    if( !empty( $resultDto->message ) ) $data[ 'message' ] = $resultDto->message;
+
+                    // details
+                    if( !empty( $resultDto->details ) ) $data[ 'details' ] = $resultDto->details;
+                }
+
+                if( !empty( $data ) ) {
+                    if( !isset( $responseData[ 'data' ] ) ) {
+                        $responseData[ 'data' ] = [];
+                    }
+                    $responseData[ 'data' ][ $name ] = $data;
+                }
+            }
+        }
+
+        // 构建error
+        if( !empty( $this->errors ) ) {
+            // 初始化errors
+            $responseData[ 'errors' ] = [];
+
+            // 获取当前domain
+            $domain = env( 'APP_DOMAIN' );
+
+            foreach ( $this->errors as $resultDto ) {
+                // error数据
+                $error = [];
+
+                // reason
+                $error[ 'reason' ] = $resultDto->reason;
+
+                // domain
+                if( $domain !== null ) $error[ 'domain' ] = $domain;
+
+                // description
+                if( !empty( $resultDto->description ) ) $error[ 'description' ] = $resultDto->description;
+
+                // metadata
+                if( !empty( $resultDto->metadata ) ) $error[ 'metadata' ] = $resultDto->metadata;
+
+                $responseData[ 'errors' ][] = $error;
+            }
+        }
+
+        // 构建extensions
+        $extensions = $this->buildExtensions();
+        if( !empty( $extensions ) ) {
+            $responseData[ 'extensions' ] = $extensions;
+        }
+
+        // 返回响应数据
+        return $responseData;
     }
 }

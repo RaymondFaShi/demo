@@ -17,7 +17,7 @@ class HttpNotFoundHandler extends ExceptionHandler {
      */
     public function __construct( 
         protected StdoutLoggerInterface $console, 
-        protected AppResponse $response,
+        // protected AppResponse $response,
         protected ServerRequestInterface $request,
     ) {}
 
@@ -33,7 +33,7 @@ class HttpNotFoundHandler extends ExceptionHandler {
         // $this->console->error( $throwable->getTraceAsString() );
 
         // 响应数据
-        return $this->response->error();
+        // return $this->response->error();
     }
 
     /**

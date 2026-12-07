@@ -4,10 +4,14 @@ namespace App\Controller;
 
 use App\Controller\BaseController;
 use App\Response\AppResponse;
-use Hyperf\Di\Annotation\Inject;
+use function Hyperf\Support\make;
 
 abstract class AppController extends BaseController {
 
-    /** app响应 */
-    #[Inject] protected AppResponse $appResponse;
+    /**
+     * response
+     */
+    public function response() {
+        return make( AppResponse::class );
+    }
 }

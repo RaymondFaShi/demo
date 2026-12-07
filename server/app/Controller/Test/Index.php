@@ -3,26 +3,20 @@ declare( strict_types = 1 );
 namespace App\Controller\Test;
 
 use App\Controller\AppController;
-use App\Response\Result\ServiceResult;
+use App\Response\Constants\SystemCode;
+use App\Response\Result\AppResult;
 
 class Index extends AppController {
+
     public function Index() {
-        $result = new ServiceResult;
+        $result1 = new AppResult;
+        // $result1->setData( [ 'authCode' => 132 ] );
+        // $result1->setReason( 'fuck' );
 
-        $a = [
-            'data' => [
-                'a' => 1
-            ]
-        ];
+        $response = $this->response()
+        ->setVersion( '1.0.1' )
+        ->addError( $result1->error() );
 
-        $b = [
-            'data' => [
-                'b' => 2
-            ]
-        ];
-
-        devLog( array_replace_recursive( $a, $b ) );
-
-        return $this->appResponse->error();  
+        return $response->build();
     }
 }

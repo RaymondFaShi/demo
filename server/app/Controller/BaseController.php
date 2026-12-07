@@ -5,7 +5,6 @@ namespace App\Controller;
 use Hyperf\Di\Annotation\Inject;
 use Psr\Container\ContainerInterface;
 use Hyperf\HttpServer\Contract\RequestInterface;
-use Hyperf\HttpServer\Contract\ResponseInterface;
 
 abstract class BaseController {
     /** 容器 */
@@ -13,7 +12,4 @@ abstract class BaseController {
 
     /** 请求 */
     #[Inject] protected RequestInterface $request;
-
-    /** 响应 */
-    #[Inject] protected ResponseInterface $response;
 }

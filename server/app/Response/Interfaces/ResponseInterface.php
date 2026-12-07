@@ -2,25 +2,34 @@
 declare( strict_types = 1 );
 namespace App\Response\Interfaces;
 
-use Psr\Http\Message\ResponseInterface as MessageResponseInterface;
+use App\Response\DTO\ErrorResultDTO;
+use App\Response\DTO\FailResultDTO;
+use App\Response\DTO\OkResultDTO;
 
 /**
  * 响应数据结构
  */
 interface ResponseInterface {
     /**
-     * 成功
-     * @param list<string, ResultInterface> $results 业务数据集合
+     * 设置数据
+     * @param string $name 数据名
+     * @param OkResultDTO|FailResultDTO $resultDto 返回数据dto
      */
-    public function success(
-        ?array $results = null,
-    ): MessageResponseInterface;
+    public function setData( string $name, OkResultDTO| FailResultDTO $resultDto ): static;
 
     /**
-     * 失败
-     * @param list<string, ResultInterface> $result 业务数据集合
+     * 添加错误
+     * @param ErrorResultDTO $resultDto 返回数据dto
      */
-    public function error(
-        ?array $result = null,
-    ): MessageResponseInterface;
+    public function addError( ErrorResultDTO $resultDto ): static;
+
+    /**
+     * 构建扩展
+     */
+    public function buildExtensions(): array;
+
+    /**
+     * 构建response
+     */
+    public function build();
 }

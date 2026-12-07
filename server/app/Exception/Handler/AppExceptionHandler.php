@@ -31,14 +31,13 @@ class AppExceptionHandler extends ExceptionHandler
     public function __construct( 
         protected StdoutLoggerInterface $console,
         protected LoggerInterface $logger,
-        protected AppResponse $response 
+        // protected AppResponse $response 
     ) {}
 
     /**
      * app ex
      */
     public function handle( Throwable $throwable, ResponseInterface $response ) {
-        devLog( 456 );
         // 阻止冒泡
         $this->stopPropagation();
 
@@ -60,7 +59,7 @@ class AppExceptionHandler extends ExceptionHandler
         ) );
 
         // 响应
-        $this->response->error();
+        // $this->response->error();
     }
 
     /**
