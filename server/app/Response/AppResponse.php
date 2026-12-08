@@ -2,6 +2,9 @@
 declare( strict_types = 1 );
 namespace App\Response;
 
+use App\Response\Constants\SystemCode;
+use App\Response\Interfaces\ConstantInterface;
+use App\Response\Result\AppResult;
 use Psr\Http\Message\ResponseInterface;
 use Hyperf\Context\Context;
 use Hyperf\HttpMessage\Stream\SwooleStream;
@@ -54,9 +57,54 @@ class AppResponse extends BaseResponse {
         return $this->json( $responseData );
     }
 
+    /**
+     * 设置版本
+     * @param string $version 版本号
+     */
     public function setVersion( string $version ): static {
         $this->version = $version;
         return $this;
+    }
+
+    /**
+     * 单例成功
+     * @param string $name 数据名
+     * @param array $data 成功数据
+     */
+    public static function ok( string $name, array $data ) {
+        // 创建app result
+        $result = new AppResult;
+        $result->setData( $data );
+
+        // 返回响应
+        return ( new static )->setData( $name, $result->ok() )->build();
+    }
+
+    /**
+     * 单例失败
+     * @param string $name 数据名
+     * @param ConstantInterface $code 失败代码
+     */
+    public static function fail( string $name, ConstantInterface $code ): ResponseInterface {
+        // 创建app result
+        $result = new AppResult;
+        $result->setCode( $code );
+
+        // 返回响应
+        return ( new static )->setData( $name, $result->fail() )->build();
+    }
+
+    /**
+     * 单例错误
+     * @param ConstantInterface $reason 错误原因
+     */
+    public static function error( ConstantInterface $reason ): ResponseInterface {
+        // 创建app result
+        $result = new AppResult;
+        $result->setReason( $reason );
+
+        // 返回响应
+        return ( new static )->addError( $result->error() )->build();
     }
 
     /**
@@ -84,7 +132,7 @@ class AppResponse extends BaseResponse {
         // 创建响应
         $response = Context::get( ResponseInterface::class );
 
-        // 修改server报头
+        // 修改报头server
         $response = $response->withoutHeader( 'Server' );
         $response = $response->withHeader( 'Server', 'alpha' );
 

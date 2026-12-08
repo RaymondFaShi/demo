@@ -3,6 +3,7 @@ declare( strict_types = 1 );
 namespace App\Exception\Handler;
 
 use App\Response\AppResponse;
+use App\Response\Constants\SystemCode;
 use Hyperf\Contract\StdoutLoggerInterface;
 use Hyperf\ExceptionHandler\ExceptionHandler;
 use Hyperf\HttpMessage\Exception\NotFoundHttpException;
@@ -33,7 +34,7 @@ class HttpNotFoundHandler extends ExceptionHandler {
         // $this->console->error( $throwable->getTraceAsString() );
 
         // 响应数据
-        // return $this->response->error();
+        return AppResponse::error( SystemCode::DOCUMENT_NOT_FOUND );
     }
 
     /**

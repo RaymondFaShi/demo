@@ -18,7 +18,7 @@ class CoreMiddleware extends \Hyperf\HttpServer\CoreMiddleware {
     /**
      * construct
      */
-    public function __construct( ContainerInterface $container, string $serverName, private AppResponse $response ) {
+    public function __construct( ContainerInterface $container, string $serverName ) {
         return parent::__construct( $container, $serverName );
     }
 
@@ -40,7 +40,7 @@ class CoreMiddleware extends \Hyperf\HttpServer\CoreMiddleware {
      */
     #[Override] protected function handleNotFound( ServerRequestInterface $request ): ResponseInterface {
         // 响应
-        return $this->response->error( SystemCode::DOCUMENT_NOT_FOUND );
+        return AppResponse::error( SystemCode::DOCUMENT_NOT_FOUND );
     }
 
     /**
@@ -48,6 +48,6 @@ class CoreMiddleware extends \Hyperf\HttpServer\CoreMiddleware {
      */
     #[Override] protected function handleMethodNotAllowed( array $methods, ServerRequestInterface $request ): ResponseInterface {
         // 响应
-        return $this->response->error();
+        return AppResponse::error( SystemCode::DOCUMENT_NOT_FOUND );
     }
 }

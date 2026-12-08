@@ -13,6 +13,8 @@ declare(strict_types=1);
 namespace App\Exception\Handler;
 
 use App\Response\AppResponse;
+use App\Response\Constants\SystemCode;
+use App\Response\Result\AppResult;
 use Hyperf\Contract\StdoutLoggerInterface;
 use Hyperf\ExceptionHandler\ExceptionHandler;
 use Psr\Http\Message\ResponseInterface;
@@ -21,17 +23,13 @@ use Throwable;
 
 use function Hyperf\Support\env;
 
-class AppExceptionHandler extends ExceptionHandler
-{
-    // public function __construct(protected StdoutLoggerInterface $logger) {}
-
+class AppExceptionHandler extends ExceptionHandler {
     /**
      * construct
      */
     public function __construct( 
         protected StdoutLoggerInterface $console,
         protected LoggerInterface $logger,
-        // protected AppResponse $response 
     ) {}
 
     /**
@@ -59,7 +57,7 @@ class AppExceptionHandler extends ExceptionHandler
         ) );
 
         // 响应
-        // $this->response->error();
+        return AppResponse::error( SystemCode::INTERNAL_SERVER_ERROR ); 
     }
 
     /**
