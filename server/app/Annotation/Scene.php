@@ -13,7 +13,5 @@ class Scene extends AbstractAnnotation {
      */
     public function __construct( 
         public string $scene,
-    ) {
-
-    }
+    ) {}
 }

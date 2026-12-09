@@ -14,7 +14,5 @@ class Validator extends AbstractAnnotation {
      */
     public function __construct( 
         public string $validatorClassName,
-    ) {
-
-    }
+    ) {}
 }

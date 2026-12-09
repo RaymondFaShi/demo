@@ -85,10 +85,13 @@ class AppResponse extends BaseResponse {
      * @param string $name 数据名
      * @param ConstantInterface $code 失败代码
      */
-    public static function fail( string $name, ConstantInterface $code ): ResponseInterface {
+    public static function fail( string $name, ConstantInterface $code, ?array $details = null ): ResponseInterface {
         // 创建app result
         $result = new AppResult;
         $result->setCode( $code );
+
+        // details
+        if( $details !== null ) $result->setDetails( $details );
 
         // 返回响应
         return ( new static )->setData( $name, $result->fail() )->build();
@@ -98,10 +101,13 @@ class AppResponse extends BaseResponse {
      * 单例错误
      * @param ConstantInterface $reason 错误原因
      */
-    public static function error( ConstantInterface $reason ): ResponseInterface {
+    public static function error( ConstantInterface $reason, ?array $metadata = null ): ResponseInterface {
         // 创建app result
         $result = new AppResult;
         $result->setReason( $reason );
+
+        // metadata
+        if( $metadata !== null ) $result->setMetadata( $metadata );
 
         // 返回响应
         return ( new static )->addError( $result->error() )->build();
