@@ -1,14 +1,12 @@
 <?php
 declare( strict_types = 1 );    // 严格模式
 
+use App\Response\AppResponse;
 use Hyperf\HttpServer\Contract\RequestInterface;
 use Hyperf\HttpServer\Router\Router;
 
 // default
-Router::get( '/', function () {
-    // tests
-    return [ 'data' => [ 'timestamp' => time() ] ];
-});
+Router::get( '/', [ \App\Controller\Index::class, 'index' ] );
 
 /**
  * web路由
