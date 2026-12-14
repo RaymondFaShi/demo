@@ -31,7 +31,7 @@ class Index extends BaseController {
             $dateFormat = 'Y-m-d H:i:s';
 
             // 时区时间
-            $date = ( new DateTime( 'now', new DateTimeZone( $timezone ) ) )->format( 'Y-m-d H:i:s' );
+            $date = ( new DateTime( 'now', new DateTimeZone( $timezone ) ) )->format( $dateFormat );
 
             $data[ $countryCode ] = $date;
         }

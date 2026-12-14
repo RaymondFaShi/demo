@@ -3,6 +3,7 @@ declare( strict_types = 1 );
 
 use App\Exception\Handler\AppExceptionHandler;
 use App\Exception\Handler\HttpNotFoundHandler;
+use App\Exception\Handler\UnknowHandler;
 use Hyperf\HttpServer\Exception\Handler\HttpExceptionHandler;
 
 return [
@@ -12,6 +13,7 @@ return [
 
             HttpNotFoundHandler::class,
             AppExceptionHandler::class,
+            UnknowHandler::class,
         ],
     ],
 ];

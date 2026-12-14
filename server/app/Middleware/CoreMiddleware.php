@@ -35,19 +35,19 @@ class CoreMiddleware extends \Hyperf\HttpServer\CoreMiddleware {
         return $response;
     }
 
-    /** 
-     * 路由找不到
-     */
-    #[Override] protected function handleNotFound( ServerRequestInterface $request ): ResponseInterface {
-        // 响应
-        return AppResponse::error( SystemCode::DOCUMENT_NOT_FOUND );
-    }
+    // /** 
+    //  * 路由找不到
+    //  */
+    // #[Override] protected function handleNotFound( ServerRequestInterface $request ): ResponseInterface {
+    //     // 响应
+    //     // return AppResponse::error( SystemCode::DOCUMENT_NOT_FOUND );
+    // }
 
-    /**
-     * 方法非公有
-     */
-    #[Override] protected function handleMethodNotAllowed( array $methods, ServerRequestInterface $request ): ResponseInterface {
-        // 响应
-        return AppResponse::error( SystemCode::DOCUMENT_NOT_FOUND );
-    }
+    // /**
+    //  * 方法非公有
+    //  */
+    // #[Override] protected function handleMethodNotAllowed( array $methods, ServerRequestInterface $request ): ResponseInterface {
+    //     // 响应
+    //     return AppResponse::error( SystemCode::DOCUMENT_NOT_FOUND );
+    // }
 }
