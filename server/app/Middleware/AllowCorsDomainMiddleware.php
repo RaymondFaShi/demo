@@ -23,13 +23,18 @@ class AllowCorsDomainMiddleware implements MiddlewareInterface {
      */
     protected array $headers = [
         'Access-Control-Allow-Credentials' => 'true',
-        'Access-Control-Max-Age'           => 1800,
+        // 'Access-Control-Max-Age'           => 1800,
         'Access-Control-Allow-Methods'     => 'GET, POST, PATCH, PUT, DELETE, OPTIONS',
         'Access-Control-Allow-Headers'     => 'Origin, Accept, Authorization, Content-Type, If-Match, If-Modified-Since, If-None-Match, If-Unmodified-Since, X-CSRF-TOKEN, X-Requested-With',
+        'Server'                           => 'alpha',
     ];
 
     public function __construct( ConfigInterface $config ) {
+        // 允许跨域域名列表
         $this->allowDomain = $config->get( 'response.allowDomain', [] );
+
+        // 跨域缓存时间
+        $this->headers[ 'Access-Control-Max-Age' ] = $config->get( 'response.allowCorsMaxAge', 1800 );
     }
 
     /**
@@ -54,6 +59,7 @@ class AllowCorsDomainMiddleware implements MiddlewareInterface {
             // 设置上下文的response
             Context::set( ResponseInterface::class, $response );
         
+            // 响应
             return $response;
         }
 

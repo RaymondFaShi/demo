@@ -6,7 +6,7 @@ use App\Response\Interfaces\ConstantInterface;
 use Throwable;
 
 /**
- * 基础异常处理类
+ * app异常处理类
  */
 class AppException extends BaseException {
     /**

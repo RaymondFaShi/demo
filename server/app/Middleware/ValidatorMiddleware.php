@@ -102,9 +102,6 @@ class ValidatorMiddleware implements MiddlewareInterface {
         }
 
         // 响应
-        $response = $handler->handle( $request );
-        
-        // next
-        return $response;
+        return $handler->handle( $request );
     }
 }

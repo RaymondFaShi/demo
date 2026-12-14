@@ -24,6 +24,9 @@ enum SystemCode: string implements ConstantInterface {
     /** 权限不足 */
     case PERMISSION_DENIED = 'permission denied';
 
+    /** csrfToken不匹配 */
+    case CSRFTOKEN_MISMATCH = 'csrf token mismatch';
+
     #[Override]
     public function getCode(): string {
         return $this->name;

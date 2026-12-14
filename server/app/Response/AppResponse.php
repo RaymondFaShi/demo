@@ -13,12 +13,6 @@ use function Hyperf\Support\env;
 use Override;
 
 class AppResponse extends BaseResponse {
-
-    /**
-     * version
-     */
-    private string $version = '';
-
     /**
      * header 强制报头
      */
@@ -40,10 +34,7 @@ class AppResponse extends BaseResponse {
         $extensions[ 'application' ] = $appId;
 
         // 获取版本
-        $version = $this->version;
-        if( empty( $version ) ) {
-            $version = config( 'custom.response.defaultVersion' );
-        }
+        $version = config( 'custom.response.defaultVersion' );
         $extensions[ 'version' ] = $version;
 
         return $extensions;
@@ -58,26 +49,20 @@ class AppResponse extends BaseResponse {
     }
 
     /**
-     * 设置版本
-     * @param string $version 版本号
-     */
-    public function setVersion( string $version ): static {
-        $this->version = $version;
-        return $this;
-    }
-
-    /**
      * 单例成功
      * @param string $name 数据名
      * @param array $data 成功数据
      */
     public static function ok( string $name, array $data ) {
+        // 获取响应
+        $response = new static;
+
         // 创建app result
         $result = new AppResult;
         $result->setData( $data );
 
-        // 返回响应
-        return ( new static )->setData( $name, $result->ok() )->build();
+        // 返回构建响应
+        return $response->setData( $name, $result->ok() )->build();
     }
 
     /**

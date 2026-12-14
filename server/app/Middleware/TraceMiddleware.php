@@ -34,10 +34,7 @@ class TraceMiddleware implements MiddlewareInterface {
         Context::set( self::REQUEST_ID_KEY, $requestId );   // 加入上下文
 
         // 响应
-        $response = $handler->handle( $request );
-        $response = $response->withHeader( self::REQUEST_ID_HEAD_KEY, $requestId ); // 报头
-        
-        // next
-        return $response;
+        return $handler->handle( $request )
+            ->withHeader( self::REQUEST_ID_HEAD_KEY, $requestId ); // 报头
     }
 }

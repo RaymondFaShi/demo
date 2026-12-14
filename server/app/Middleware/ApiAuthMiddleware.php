@@ -79,7 +79,6 @@ class ApiAuthMiddleware implements MiddlewareInterface {
             return AppResponse::error( SystemCode::NO_LOGIN );
         }
 
-
         // next
         return $handler->handle( $request );
     }
