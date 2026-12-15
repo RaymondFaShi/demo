@@ -2,7 +2,7 @@
 declare( strict_types = 1 );
 namespace App\Middleware;
 
-use App\Exception\AppException;
+use App\Exception\UnknowException;
 use App\Response\AppResponse;
 use App\Response\Constants\SystemCode;
 use Psr\Http\Server\MiddlewareInterface;
@@ -37,14 +37,15 @@ class ApiAuthMiddleware implements MiddlewareInterface {
     /** handler */
     public function process( ServerRequestInterface $request, RequestHandlerInterface $handler ): ResponseInterface {
         // 获取报头bearToken
-        $authorization = substr( $request->getHeaderLine( 'Authorization' ), 7 );
-        if( !$authorization ) {
+        $authorization = $request->getHeaderLine( 'Authorization' );
+        if( !preg_match( '/^Bearer\s+(\S+)$/i', $authorization, $matches ) ) {
             return AppResponse::error( SystemCode::NO_LOGIN );
         }
+        $authorization = $matches[ 1 ];
 
         // 短语口令
         $passphrase = base64_decode( $this->apiAuthConfig[ 'passphrase' ], true );
-        if( !$passphrase ) throw new AppException( '读取配置passphrase失败' );
+        if( !$passphrase ) return AppResponse::error( SystemCode::NO_LOGIN );
 
         // 解密bearToken
         try {
@@ -52,31 +53,32 @@ class ApiAuthMiddleware implements MiddlewareInterface {
             $bearToken = aesDecrypt( $this->algorithm, $authorization, $passphrase );
 
             // 解码数据
-            $payload = json_decode( $bearToken );
-            
-            // 获取数据
-            $sessionId = $payload->sessionId;   // session id
-            $loginTime = $payload->loginTime;   // 该token登录时间节点
+            $payload = json_decode( $bearToken, flags: JSON_THROW_ON_ERROR );
+            if( $payload && !empty( $payload->sessionId ) && !empty( $payload->loginTime ) ) {
+                // 获取数据
+                $sessionId = $payload->sessionId;   // session id
+                $loginTime = $payload->loginTime;   // 该token登录时间节点
 
-            // 从redis拉取授权信息
-            $authKey = 'apiAuth:user:'. $sessionId;
-            $user = $this->redis->hGetAll( $authKey );
-            
-            // 如果没有用户登录信息说明登录失效
-            if( !$user ) {
-                return AppResponse::error( SystemCode::NO_LOGIN );
+                // 从redis拉取授权信息
+                $authKey = $this->apiAuthConfig[ 'loginKeyPrefix' ]. ':'. $sessionId;
+                $user = $this->redis->hGetAll( $authKey );
+                
+                // 如果没有用户登录信息说明登录失效
+                if( !$user ) {
+                    return AppResponse::error( SystemCode::NO_LOGIN );
+                }
+
+                // 单点登录
+                // if( !$loginTime || !$user[ 'loginTime' ] || ( strtotime( $loginTime ) < strtotime( $user[ 'loginTime' ] ) ) ) {
+                //     return AppResponse::error( SystemCode::NO_LOGIN );
+                // }
+
+                // userId加入到上下文
+                Context::set( 'auth.userId', $user[ 'userId' ] );
             }
-
-            // 单点登录
-            // if( !$loginTime || !$user[ 'loginTime' ] || ( strtotime( $loginTime ) < strtotime( $user[ 'loginTime' ] ) ) ) {
-            //     return AppResponse::error( SystemCode::NO_LOGIN );
-            // }
-
-            // userId加入到上下文
-            Context::set( 'userId', $user[ 'userId' ] );
         }
         catch( \Throwable $ex ) {
-            return AppResponse::error( SystemCode::NO_LOGIN );
+            throw new UnknowException( $ex->getMessage() );
         }
 
         // next

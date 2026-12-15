@@ -2,6 +2,7 @@
 declare( strict_types = 1 );
 namespace App\Middleware;
 
+use App\Exception\UnknowException;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -30,7 +31,7 @@ class SessionAuthMiddleware implements MiddlewareInterface {
         private SessionInterface $session,
         private ContractResponseInterface $response,
         private Redis $redis,
-        private ConfigInterface $config,
+        ConfigInterface $config,
     ) {
         $this->sessionAuthConfig = $config->get( 'custom.auth.sessionAuth' );
     }
@@ -42,7 +43,7 @@ class SessionAuthMiddleware implements MiddlewareInterface {
 
         // 查询是否存在记住登录的token
         $cookies = $request->getCookieParams(); // 全部cookie
-        if( isset( $cookies[ 'remember_token' ] ) ) {    // 如果有记住登录token
+        if( !$userId && !empty( $cookies[ 'remember_token' ] ) ) {    // 如果有记住登录token
             try {
                 // 获取remeberToken
                 $rememberToken = $cookies[ 'remember_token' ];
@@ -51,24 +52,27 @@ class SessionAuthMiddleware implements MiddlewareInterface {
                 $payload = aesDecrypt( $this->algorithm, $rememberToken, $this->sessionAuthConfig[ 'passphrase' ] );
                 
                 // 解码数据
-                if( $payload = json_decode( $payload ) ) {
+                $payload = json_decode( $payload, flags: JSON_THROW_ON_ERROR );
+                if( $payload && !empty( $payload->selector ) && !empty( $payload->validator ) ) {
                     // 选择和验证
                     $selector = $payload->selector;
                     $validator = $payload->validator;
 
                     // 从redis拉取授权信息
-                    $authKey = 'sessionAuth:remember:'. $selector;
+                    $authKey = $this->sessionAuthConfig[ 'loginKeyPrefix' ]. ':'. $selector;
                     $user = $this->redis->hGetAll( $authKey );
 
                     // 如果验证码和redis一致，恢复session
-                    if( hash_equals( $validator, $user[ 'validator' ] ) ) {
+                    if( $user && hash_equals( $validator, $user[ 'validator' ] ) ) {
                         $userId = $user[ 'userId' ];
-                        $this->session->set( 'userId', $userId );
+                        $this->session->migrate( true );
+                        $this->session->set( 'auth.userId', $userId );
                     }
-                    
                 }
             }
-            catch( \Throwable $ex ) {}
+            catch( \Throwable $ex ) {
+                throw new UnknowException( $ex->getMessage() );
+            }
         }
 
         // 如果没有userId

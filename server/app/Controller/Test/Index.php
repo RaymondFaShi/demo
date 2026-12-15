@@ -12,9 +12,8 @@ class Index extends AppController {
 
     #[Scene( 'index' )]
     public function Index() {
-
-
-
+        $pass = bin2hex( random_bytes( 32 ) );
+        devLog( $pass, mb_strlen( $pass ) );
         
     }
 }

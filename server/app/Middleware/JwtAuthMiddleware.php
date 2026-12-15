@@ -2,6 +2,7 @@
 declare( strict_types = 1 );
 namespace App\Middleware;
 
+use App\Exception\UnknowException;
 use App\Response\AppResponse;
 use App\Response\Constants\SystemCode;
 use Psr\Http\Server\MiddlewareInterface;
@@ -28,18 +29,19 @@ class JwtAuthMiddleware implements MiddlewareInterface {
      */
     public function __construct(
         private Redis $redis,
-        private ConfigInterface $config,
+        ConfigInterface $config,
     ) {
-        $this->jwtConfig = $config->get( 'custom.jwt', [] );
+        $this->jwtConfig = $config->get( 'custom.jwtAuth', [] );
     }
 
     /** handler */
     public function process( ServerRequestInterface $request, RequestHandlerInterface $handler ): ResponseInterface {
-        // 获取报头beartToken
-        $authorization = substr( $request->getHeaderLine( 'Authorization' ), 7 );
-        if( !$authorization ) {
+        // 获取报头bearToken
+        $authorization = $request->getHeaderLine( 'Authorization' );
+        if( !preg_match( '/^Bearer\s+(\S+)$/i', $authorization, $matches ) ) {
             return AppResponse::error( SystemCode::NO_LOGIN );
         }
+        $authorization = $matches[ 1 ];
 
         // 验证token
         try {
@@ -54,7 +56,7 @@ class JwtAuthMiddleware implements MiddlewareInterface {
             $userId = $payload->sub; // userId
 
             // 从redis拉取授权信息
-            $authKey = 'jwtAuth:user:'. $userId;
+            $authKey = $this->jwtConfig[ 'loginKeyPrefix' ]. ':'. $userId;
             $user = $this->redis->hGetAll( $authKey );
 
             // 如果没有用户登录信息说明登录失效
@@ -68,11 +70,11 @@ class JwtAuthMiddleware implements MiddlewareInterface {
             // }
 
             // userId加入到上下文
-            Context::set( 'userId', $user[ 'userId' ] );
+            Context::set( 'auth.userId', $user[ 'userId' ] );
         }
-
+        
         catch ( \Throwable $ex ) {
-            return AppResponse::error( SystemCode::NO_LOGIN );
+            throw new UnknowException( $ex->getMessage() );
         }
 
         // next

@@ -14,7 +14,11 @@ return [
         // 生命周期
         'lifetime' => 7 * 24 * 60 * 60, // 默认7天，0为不限制
 
-        'passphrase' => env( 'API_AUTH_PASSPHRASE' ),   // 短语口令
+        // 短语口令
+        'passphrase' => env( 'API_AUTH_PASSPHRASE' ),
+
+        // 存储前缀
+        'loginKeyPrefix' => 'apiAuth:user',
     ],
 
     // session登录
@@ -24,6 +28,9 @@ return [
 
         // 记住登录短语口令
         'passphrase' => env( 'SESSION_AUTH_REMEMBER_PASSPHRASE' ),   // 短语口令
+
+        // 存储前缀
+        'loginKeyPrefix' => 'sessionAuth:member',
 
         // 登录uri
         'redirectLoginUri' => '/user/login',    // 重定向登录地址
@@ -35,7 +42,7 @@ return [
         'secret' => env( 'JWT_AUTH_SECRET' ),
 
         // 签发人
-        'iss' => env( 'APP_DOMAIN' ),
+        'iss' => env( 'APP_ID' ),
 
         // 接收人
         'aud' => '',
@@ -45,5 +52,8 @@ return [
 
         // 生命周期
         'lifetime' => 7 * 24 * 60 * 60, // 默认7天，0为不限制
+
+        // 存储前缀
+        'loginKeyPrefix' => 'jwtAuth:user',
     ],
 ];
