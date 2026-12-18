@@ -1,0 +1,9 @@
+# ide
+.DS_Store
+.history
+/.idea
+*.code-workspace
+.vscode
+
+# nodejs
+node_modules/
